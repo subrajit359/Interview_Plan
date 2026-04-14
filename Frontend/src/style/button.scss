@@ -1,0 +1,61 @@
+$accent: #ff2d78;
+
+@keyframes btnShimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+.button {
+    position: relative;
+    border: none;
+    outline: none;
+    padding-inline: 1.5rem;
+    padding-block: 0.75rem;
+    border-radius: 1rem;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.18) 50%, transparent 60%);
+        background-size: 200% auto;
+        background-position: -200% center;
+        transition: background-position 0s;
+    }
+
+    &:hover::after {
+        background-position: 200% center;
+        transition: background-position 0.5s ease;
+    }
+
+    &.primary-button {
+        display: inline-flex;
+        align-items: center;
+        background: linear-gradient(135deg, $accent 0%, darken($accent, 12%) 100%);
+        color: white;
+        box-shadow: 0 4px 14px rgba($accent, 0.3);
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba($accent, 0.45), 0 0 0 1px rgba($accent, 0.25);
+        }
+    }
+
+    &:active {
+        transform: scale(0.96) translateY(0) !important;
+        box-shadow: 0 2px 8px rgba($accent, 0.3) !important;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none !important;
+        box-shadow: none !important;
+    }
+}
